@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Caja - Petit Délice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 50%, #3e2723 100%);
+            color: #fdf6e3;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #4e342e 0%, #3e2723 50%, #2c1810 100%);
+            border: 2px solid #d4a574;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 30px rgba(212,165,116,0.25);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #d4a574, #c19a6b, #8b6f47);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #c19a6b;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* LAYOUT */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 1.5rem;
+        }
+
+        .left-col { display: flex; flex-direction: column; gap: 1.5rem; }
+        .right-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        /* CARDS */
+        .card {
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 100%);
+            border: 2px solid #6d4c41;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 30px rgba(212,165,116,0.15);
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #c19a6b;
+            margin-bottom: 1.2rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* FORM */
+        .form-group { margin-bottom: 1rem; }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #a67c52;
+            margin-bottom: 0.4rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #1a0f08;
+            border: 2px solid #4e342e;
+            border-radius: 0.5rem;
+            color: #fdf6e3;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #d4a574;
+        }
+
+        .form-select option { background: #2c1810; }
+
+        .form-textarea { resize: vertical; min-height: 80px; }
+
+        /* TIPO TOGGLE */
+        .tipo-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .tipo-btn {
+            padding: 0.7rem;
+            border: 2px solid #4e342e;
+            border-radius: 0.5rem;
+            background: #1a0f08;
+            color: #a67c52;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tipo-btn.active-ingreso {
+            background: rgba(101, 163, 13, 0.15);
+            border-color: #65a30d;
+            color: #a3e635;
+        }
+
+        .tipo-btn.active-retirado {
+            background: rgba(220, 38, 38, 0.15);
+            border-color: #dc2626;
+            color: #f87171;
+        }
+
+        /* DINERO EN CAJA DISPLAY */
+        .caja-display {
+            background: #1a0f08;
+            border: 2px solid #4e342e;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+        }
+
+        .caja-amount {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #a3e635;
+        }
+
+        /* BTN REGISTRAR */
+        .btn-registrar {
+            width: 100%;
+            padding: 1rem;
+            background: #a3e635;
+            color: #1a0f08;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+            margin-top: 0.5rem;
+        }
+
+        .btn-registrar:hover {
+            background: #bef264;
+            transform: translateY(-1px);
+        }
+
+        /* BALANCE */
+        .tab-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tab-btn {
+            padding: 0.6rem;
+            border: 2px solid #4e342e;
+            border-radius: 0.5rem;
+            background: #1a0f08;
+            color: #a67c52;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .tab-btn.active {
+            background: rgba(212, 165, 116, 0.1);
+            border-color: #d4a574;
+            color: #d4a574;
+        }
+
+        .balance-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: #1a0f08;
+            border: 1px solid #4e342e;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #6d4c41;
+            margin-bottom: 0.4rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-value { font-weight: 700; font-size: 1.1rem; }
+        .stat-value.green { color: #a3e635; }
+        .stat-value.red { color: #f87171; }
+        .stat-value.white { color: #fdf6e3; }
+
+        /* DINERO EN CAJA GRANDE */
+        .caja-grande {
+            background: #1a0f08;
+            border: 2px solid #4e342e;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .caja-grande-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #6d4c41;
+            margin-bottom: 0.6rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .caja-grande-amount {
+            font-family: 'Courier New', monospace;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #a3e635;
+        }
+
+        /* HISTORIAL */
+        .historial-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 500px; overflow-y: auto; padding-right: 0.25rem; }
+
+        .mov-item {
+            background: #1a0f08;
+            border: 1px solid #4e342e;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        .mov-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+        }
+
+        .badge-ingreso { background: rgba(101,163,13,0.2); color: #a3e635; border: 1px solid #65a30d; }
+        .badge-retirado { background: rgba(220,38,38,0.2); color: #f87171; border: 1px solid #dc2626; }
+
+        .badge-responsable {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            background: rgba(139,109,71,0.3);
+            color: #c19a6b;
+            border: 1px solid #6d4c41;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+        }
+
+        .mov-info { flex: 1; min-width: 0; }
+
+        .mov-motivo {
+            font-size: 0.85rem;
+            color: #e8d5b7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mov-meta {
+            font-size: 0.72rem;
+            color: #6d4c41;
+            margin-top: 0.2rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .mov-amount {
+            font-weight: 700;
+            font-size: 0.95rem;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+        }
+
+        .mov-delete {
+            background: none;
+            border: none;
+            color: #4e342e;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem;
+            transition: color 0.2s;
+            margin-left: 0.25rem;
+        }
+
+        .mov-delete:hover { color: #f87171; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #6d4c41;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a0f08; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #6d4c41; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4a574; }
+
+        @media (max-width: 900px) {
+            .main-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🍰 PETIT DÉLICE · Registro de Caja</h1>
+        <p id="fechaHoy"></p>
+    </div>
+
+    <div class="main-grid">
+        <!-- COLUMNA IZQUIERDA: Formulario -->
+        <div class="left-col">
+
+            <!-- NUEVO MOVIMIENTO -->
+            <div class="card">
+                <div class="card-title">// NUEVO MOVIMIENTO</div>
+
+                <div class="form-group">
+                    <label class="form-label">FECHA</label>
+                    <input type="date" class="form-input" id="inputFecha">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">RESPONSABLE</label>
+                    <select class="form-select" id="inputResponsable">
+                        <option value="">— Seleccionar —</option>
+                        <option value="Lili">Lili</option>
+                        <option value="Nate">Nate</option>
+                        <option value="Jonny">Jonny</option>
+                        <option value="Encargado de Negocio">Encargado de Negocio</option>
+                        <option value="Ranking">Ranking</option>
+                        <option value="Premio">Premio</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">TIPO</label>
+                    <div class="tipo-toggle">
+                        <button class="tipo-btn active-ingreso" id="btnIngreso" onclick="setTipo('ingreso')">▲ Ingresado</button>
+                        <button class="tipo-btn" id="btnRetirado" onclick="setTipo('retirado')">▼ Retirado</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">CANTIDAD (€)</label>
+                    <input type="number" class="form-input" id="inputCantidad" placeholder="0.00" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">MOTIVO</label>
+                    <textarea class="form-textarea" id="inputMotivo" placeholder="Describe el motivo..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">DINERO EN CAJA (€)</label>
+                    <div class="caja-display">
+                        <div class="caja-amount" id="cajaActual">0,00 €</div>
+                    </div>
+                </div>
+
+                <button class="btn-registrar" onclick="registrarMovimiento()">REGISTRAR MOVIMIENTO</button>
+            </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: Balance + Historial -->
+        <div class="right-col">
+
+            <!-- BALANCE -->
+            <div class="card">
+                <div class="card-title">// BALANCE</div>
+
+                <div class="tab-row">
+                    <button class="tab-btn active" id="tabSemanal" onclick="setTab('semanal')">SEMANAL</button>
+                    <button class="tab-btn" id="tabMensual" onclick="setTab('mensual')">MENSUAL</button>
+                </div>
+
+                <div class="balance-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">INGRESOS</div>
+                        <div class="stat-value green" id="balIngresos">+0,00 €</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">RETIRADOS</div>
+                        <div class="stat-value red" id="balRetirados">-0,00 €</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">MOVIMIENTOS</div>
+                        <div class="stat-value white" id="balMovimientos">0</div>
+                    </div>
+                </div>
+
+                <!-- DINERO REAL EN CAJA -->
+                <div class="caja-grande">
+                    <div class="caja-grande-label">DINERO EN CAJA</div>
+                    <div class="caja-grande-amount" id="balCaja">0,00 €</div>
+                </div>
+            </div>
+
+            <!-- HISTORIAL -->
+            <div class="card">
+                <div class="card-title">// HISTORIAL DE MOVIMIENTOS</div>
+                <div class="historial-list" id="historialList">
+                    <div class="empty-state">Sin movimientos registrados.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // ─── ESTADO ───────────────────────────────────────────────
+    let movimientos = JSON.parse(localStorage.getItem('petitDeliceCaja') || '[]');
+    let tipoActual = 'ingreso';
+    let tabActual = 'semanal';
+
+    // ─── INIT ─────────────────────────────────────────────────
+    (function init() {
+        const hoy = new Date();
+        document.getElementById('inputFecha').value = hoy.toISOString().split('T')[0];
+        document.getElementById('fechaHoy').textContent = hoy.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        render();
+    })();
+
+    // ─── TIPO TOGGLE ──────────────────────────────────────────
+    function setTipo(tipo) {
+        tipoActual = tipo;
+        document.getElementById('btnIngreso').className = 'tipo-btn' + (tipo === 'ingreso' ? ' active-ingreso' : '');
+        document.getElementById('btnRetirado').className = 'tipo-btn' + (tipo === 'retirado' ? ' active-retirado' : '');
+    }
+
+    // ─── TAB TOGGLE ───────────────────────────────────────────
+    function setTab(tab) {
+        tabActual = tab;
+        document.getElementById('tabSemanal').className = 'tab-btn' + (tab === 'semanal' ? ' active' : '');
+        document.getElementById('tabMensual').className = 'tab-btn' + (tab === 'mensual' ? ' active' : '');
+        renderBalance();
+    }
+
+    // ─── REGISTRAR ────────────────────────────────────────────
+    function registrarMovimiento() {
+        const responsable = document.getElementById('inputResponsable').value;
+        const cantidad = parseFloat(document.getElementById('inputCantidad').value);
+        const motivo = document.getElementById('inputMotivo').value.trim();
+        const fecha = document.getElementById('inputFecha').value;
+
+        if (!responsable) { alert('Selecciona un responsable.'); return; }
+        if (!cantidad || cantidad <= 0) { alert('Introduce una cantidad válida.'); return; }
+        if (!fecha) { alert('Selecciona una fecha.'); return; }
+
+        const cajaAntes = calcularCaja();
+        const cajaAhora = tipoActual === 'ingreso' ? cajaAntes + cantidad : cajaAntes - cantidad;
+
+        movimientos.unshift({
+            id: Date.now(),
+            fecha,
+            responsable,
+            tipo: tipoActual,
+            cantidad,
+            motivo: motivo || '—',
+            cajaResultante: cajaAhora
+        });
+
+        localStorage.setItem('petitDeliceCaja', JSON.stringify(movimientos));
+
+        // Reset form
+        document.getElementById('inputCantidad').value = '';
+        document.getElementById('inputMotivo').value = '';
+        document.getElementById('inputResponsable').value = '';
+
+        render();
+    }
+
+    // ─── ELIMINAR ─────────────────────────────────────────────
+    function eliminarMovimiento(id) {
+        if (!confirm('¿Eliminar este movimiento?')) return;
+        movimientos = movimientos.filter(m => m.id !== id);
+        localStorage.setItem('petitDeliceCaja', JSON.stringify(movimientos));
+        render();
+    }
+
+    // ─── CALCULAR CAJA ACTUAL ─────────────────────────────────
+    function calcularCaja() {
+        if (movimientos.length === 0) return 0;
+        return movimientos[0].cajaResultante;
+    }
+
+    // ─── RENDER PRINCIPAL ─────────────────────────────────────
+    function render() {
+        renderCajaActual();
+        renderBalance();
+        renderHistorial();
+    }
+
+    function renderCajaActual() {
+        const caja = calcularCaja();
+        document.getElementById('cajaActual').textContent = fmt(caja);
+        document.getElementById('balCaja').textContent = fmt(caja);
+    }
+
+    // ─── RENDER BALANCE ───────────────────────────────────────
+    function renderBalance() {
+        const ahora = new Date();
+        let filtrados;
+
+        if (tabActual === 'semanal') {
+            const lunesInicio = new Date(ahora);
+            lunesInicio.setDate(ahora.getDate() - ahora.getDay() + (ahora.getDay() === 0 ? -6 : 1));
+            lunesInicio.setHours(0,0,0,0);
+            filtrados = movimientos.filter(m => new Date(m.fecha) >= lunesInicio);
+        } else {
+            filtrados = movimientos.filter(m => {
+                const d = new Date(m.fecha);
+                return d.getMonth() === ahora.getMonth() && d.getFullYear() === ahora.getFullYear();
+            });
+        }
+
+        const ingresos = filtrados.filter(m => m.tipo === 'ingreso').reduce((s, m) => s + m.cantidad, 0);
+        const retirados = filtrados.filter(m => m.tipo === 'retirado').reduce((s, m) => s + m.cantidad, 0);
+
+        document.getElementById('balIngresos').textContent = '+' + fmt(ingresos);
+        document.getElementById('balRetirados').textContent = '-' + fmt(retirados);
+        document.getElementById('balMovimientos').textContent = filtrados.length;
+    }
+
+    // ─── RENDER HISTORIAL ─────────────────────────────────────
+    function renderHistorial() {
+        const container = document.getElementById('historialList');
+
+        if (movimientos.length === 0) {
+            container.innerHTML = '<div class="empty-state">Sin movimientos registrados.</div>';
+            return;
+        }
+
+        container.innerHTML = movimientos.map(m => {
+            const esIngreso = m.tipo === 'ingreso';
+            const badgeClass = esIngreso ? 'badge-ingreso' : 'badge-retirado';
+            const badgeText = esIngreso ? '▲ INGRESADO' : '▼ RETIRADO';
+            const amountColor = esIngreso ? '#a3e635' : '#f87171';
+            const amountPrefix = esIngreso ? '+' : '-';
+            const fechaFormat = new Date(m.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+            return `
+            <div class="mov-item">
+                <span class="mov-badge ${badgeClass}">${badgeText}</span>
+                <span class="badge-responsable">${m.responsable}</span>
+                <div class="mov-info">
+                    <div class="mov-motivo">${m.motivo}</div>
+                    <div class="mov-meta">${fechaFormat} · caja: ${fmt(m.cajaResultante)}</div>
+                </div>
+                <div class="mov-amount" style="color:${amountColor}">${amountPrefix}${fmt(m.cantidad)}</div>
+                <button class="mov-delete" onclick="eliminarMovimiento(${m.id})">✕</button>
+            </div>`;
+        }).join('');
+    }
+
+    // ─── FORMATO MONEDA ───────────────────────────────────────
+    function fmt(num) {
+        return num.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+</script>
+</body>
+</html>
